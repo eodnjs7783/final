@@ -339,16 +339,6 @@ void UTRX_ReportBeacon(void)
     // status |= UTRX_TXCONF_GetBaud(&bcn->tx_baudrate);
 
 
-    /* 4) 타임스탬프 & 전송 */
-    CFE_SB_TimeStampMsg(CFE_MSG_PTR(UTRX_APP_Data.Data.TelemetryHeader));
-    CFE_SB_TransmitMsg(CFE_MSG_PTR(UTRX_APP_Data.Data.TelemetryHeader), true);
 
-
-    /*요약 로그 */
-     OS_printf("[UTRX][BCN] tx_baud=%u, rx_baud=%u, rssi=%d, act=%u, boot_cnt=%u, cause=0x%08X, rx_bytes=%u\n",
-              (unsigned)bcn->tx_baudrate, (unsigned)bcn->rx_baudrate,
-              (int)bcn->LastRssi, (unsigned)bcn->ActiveConf,
-              (unsigned)bcn->BootCount, (unsigned)bcn->BootCause,
-              (unsigned)bcn->TotRxBytes);
 
 }

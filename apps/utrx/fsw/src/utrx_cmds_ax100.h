@@ -51,9 +51,12 @@ static inline void UTRX_CountFromReport(void)
     CmdErrCounter(&UTRX_APP_Data.CmdCounter,
                   &UTRX_APP_Data.AppErrCounter,
                   &UTRX_APP_Data.DeviceErrCounter,
-                  UTRX_APP_Data.Report.ReturnType,
-                  UTRX_APP_Data.Report.ReturnCode);
+                  UTRX_APP_Data.RptPkt.Report.ReturnType,
+                  UTRX_APP_Data.RptPkt.Report.ReturnCode);
 }
+
+
+
 
 // void UTRX_AX100_GetStatusConfigurationCmd(const UTRX_AX100_GetStatusConfigurationCmd_t *Msg);
 

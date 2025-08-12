@@ -89,11 +89,17 @@ void UTRX_APP_ProcessGroundCommand(const CFE_SB_Buffer_t *SBBufPtr)
                           "UTRX: Failed to get command code from message (rc=%" PRId32 ")", (int32)rc);
 
        
-        memset(UTRX_APP_Data.Report.ReturnValue, 0, sizeof(UTRX_APP_Data.Report.ReturnValue));
-        UTRX_APP_Data.Report.ReturnDataSize = 0;
-        UTRX_APP_Data.Report.ReturnType = CMD_RETCODE_TYPE_APP;
-        UTRX_APP_Data.Report.ReturnCode = rc;
+        memset(UTRX_APP_Data.RptPkt.Report.ReturnValue, 0, sizeof(UTRX_APP_Data.RptPkt.Report.ReturnValue));
+        UTRX_APP_Data.RptPkt.Report.ReturnDataSize = 0;
+        UTRX_APP_Data.RptPkt.Report.ReturnType = CMD_RETCODE_TYPE_APP;
+        UTRX_APP_Data.RptPkt.Report.ReturnCode = rc;
         UTRX_CountFromReport();
+
+          CFE_MSG_Init(CFE_MSG_PTR(UTRX_APP_Data.RptPkt.TelemetryHeader),
+                     CFE_SB_ValueToMsgId(UTRX_APP_RPT_TLM_MID),
+                     sizeof(UTRX_ReportTlm_t));
+        CFE_SB_TimeStampMsg(CFE_MSG_PTR(UTRX_APP_Data.RptPkt.TelemetryHeader));
+        CFE_SB_TransmitMsg(CFE_MSG_PTR(UTRX_APP_Data.RptPkt.TelemetryHeader), true);
         return;
     }
 
@@ -221,15 +227,24 @@ void UTRX_APP_ProcessGroundCommand(const CFE_SB_Buffer_t *SBBufPtr)
            CFE_EVS_SendEvent(UTRX_APP_CC_ERR_EID, CFE_EVS_EventType_ERROR,
                               "UTRX App: Invalid command code %d", CommandCode);
 
-            memset(UTRX_APP_Data.Report.ReturnValue, 0, sizeof(UTRX_APP_Data.Report.ReturnValue));
+            memset(UTRX_APP_Data.RptPkt.Report.ReturnValue, 0, sizeof(UTRX_APP_Data.RptPkt.Report.ReturnValue));
+            UTRX_APP_Data.RptPkt.Report.CommandCode    = (uint8_t)CommandCode;
 
 
-            UTRX_APP_Data.Report.ReturnCode = CFE_STATUS_BAD_COMMAND_CODE;
-            UTRX_APP_Data.Report.ReturnType = CMD_RETCODE_TYPE_APP;
-            UTRX_APP_Data.Report.ReturnDataSize = 0;
+            UTRX_APP_Data.RptPkt.Report.ReturnCode = CFE_STATUS_BAD_COMMAND_CODE;
+            UTRX_APP_Data.RptPkt.Report.ReturnType = CMD_RETCODE_TYPE_APP;
+            UTRX_APP_Data.RptPkt.Report.ReturnDataSize = 0;
             UTRX_CountFromReport();
+
+            
             break;
     }
+
+      CFE_MSG_Init(CFE_MSG_PTR(UTRX_APP_Data.RptPkt.TelemetryHeader),
+                     CFE_SB_ValueToMsgId(UTRX_APP_RPT_TLM_MID),
+                     sizeof(UTRX_ReportTlm_t));
+        CFE_SB_TimeStampMsg(CFE_MSG_PTR(UTRX_APP_Data.RptPkt.TelemetryHeader));
+        CFE_SB_TransmitMsg(CFE_MSG_PTR(UTRX_APP_Data.RptPkt.TelemetryHeader), true);
 
     return;
 }
@@ -246,11 +261,17 @@ void UTRX_APP_ProcessRequestedTelemetry(const CFE_SB_Buffer_t *SBBufPtr){
                           "UTRX: Failed to get command code from message (rc=%" PRId32 ")", (int32)rc);
 
         /* 실패 경로: 데이터 비우고 앱 에러로 기록 */
-        memset(UTRX_APP_Data.Report.ReturnValue, 0, sizeof(UTRX_APP_Data.Report.ReturnValue));
-        UTRX_APP_Data.Report.ReturnDataSize = 0;
-        UTRX_APP_Data.Report.ReturnType = CMD_RETCODE_TYPE_APP;
-        UTRX_APP_Data.Report.ReturnCode = rc;
+        memset(UTRX_APP_Data.RptPkt.Report.ReturnValue, 0, sizeof(UTRX_APP_Data.RptPkt.Report.ReturnValue));
+        UTRX_APP_Data.RptPkt.Report.ReturnDataSize = 0;
+        UTRX_APP_Data.RptPkt.Report.ReturnType = CMD_RETCODE_TYPE_APP;
+        UTRX_APP_Data.RptPkt.Report.ReturnCode = rc;
         UTRX_CountFromReport();
+
+        CFE_MSG_Init(CFE_MSG_PTR(UTRX_APP_Data.RptPkt.TelemetryHeader),
+                     CFE_SB_ValueToMsgId(UTRX_APP_RPT_TLM_MID),
+                     sizeof(UTRX_ReportTlm_t));
+        CFE_SB_TimeStampMsg(CFE_MSG_PTR(UTRX_APP_Data.RptPkt.TelemetryHeader));
+        CFE_SB_TransmitMsg(CFE_MSG_PTR(UTRX_APP_Data.RptPkt.TelemetryHeader), true);
         return;
     }
 
@@ -367,17 +388,26 @@ void UTRX_APP_ProcessRequestedTelemetry(const CFE_SB_Buffer_t *SBBufPtr){
             CFE_EVS_SendEvent(UTRX_APP_CC_ERR_EID, CFE_EVS_EventType_ERROR,
                               "UTRX App: Invalid command code %d", CommandCode);
 
-            memset(UTRX_APP_Data.Report.ReturnValue, 0, sizeof(UTRX_APP_Data.Report.ReturnValue));
+            memset(UTRX_APP_Data.RptPkt.Report.ReturnValue, 0, sizeof(UTRX_APP_Data.RptPkt.Report.ReturnValue));
+            UTRX_APP_Data.RptPkt.Report.CommandCode    = (uint8_t)CommandCode;
 
 
-            UTRX_APP_Data.Report.ReturnCode = CFE_STATUS_BAD_COMMAND_CODE;
-            UTRX_APP_Data.Report.ReturnType = CMD_RETCODE_TYPE_APP;
-            UTRX_APP_Data.Report.ReturnDataSize = 0;
+            UTRX_APP_Data.RptPkt.Report.ReturnCode = CFE_STATUS_BAD_COMMAND_CODE;
+            UTRX_APP_Data.RptPkt.Report.ReturnType = CMD_RETCODE_TYPE_APP;
+            UTRX_APP_Data.RptPkt.Report.ReturnDataSize = 0;
             UTRX_CountFromReport();
             break;
 
 
     }
+
+     CFE_MSG_Init(CFE_MSG_PTR(UTRX_APP_Data.RptPkt.TelemetryHeader),
+                     CFE_SB_ValueToMsgId(UTRX_APP_RPT_TLM_MID),
+                     sizeof(UTRX_ReportTlm_t));
+        CFE_SB_TimeStampMsg(CFE_MSG_PTR(UTRX_APP_Data.RptPkt.TelemetryHeader));
+        CFE_SB_TransmitMsg(CFE_MSG_PTR(UTRX_APP_Data.RptPkt.TelemetryHeader), true);
+
+    return;
 
         
 }
@@ -402,19 +432,19 @@ void UTRX_APP_TaskPipe(const CFE_SB_Buffer_t *SBBufPtr)
                           "UTRX: Failed to get MsgId (rc=%" PRId32 ")", (int32)rc);
 
         
-        memset(UTRX_APP_Data.Report.ReturnValue, 0, sizeof(UTRX_APP_Data.Report.ReturnValue));
-        UTRX_APP_Data.Report.ReturnDataSize = 0;
-        UTRX_APP_Data.Report.MsgID      = CFE_SB_MsgIdToValue(MsgId); 
-        UTRX_APP_Data.Report.CommandCode= 0;                          
-        UTRX_APP_Data.Report.ReturnType = CMD_RETCODE_TYPE_APP;
-        UTRX_APP_Data.Report.ReturnCode = rc;
+        memset(UTRX_APP_Data.RptPkt.Report.ReturnValue, 0, sizeof(UTRX_APP_Data.RptPkt.Report.ReturnValue));
+        UTRX_APP_Data.RptPkt.Report.ReturnDataSize = 0;
+        UTRX_APP_Data.RptPkt.Report.MsgID      = CFE_SB_MsgIdToValue(MsgId); 
+        UTRX_APP_Data.RptPkt.Report.CommandCode= 0;                          
+        UTRX_APP_Data.RptPkt.Report.ReturnType = CMD_RETCODE_TYPE_APP;
+        UTRX_APP_Data.RptPkt.Report.ReturnCode = rc;
         UTRX_CountFromReport();
         return;
     }
 
     uint32 mid = CFE_SB_MsgIdToValue(MsgId);
 
-    UTRX_APP_Data.Report.MsgID = mid;
+    UTRX_APP_Data.RptPkt.Report.MsgID = mid;
 
 
     switch (CFE_SB_MsgIdToValue(MsgId))

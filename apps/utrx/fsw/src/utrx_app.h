@@ -63,7 +63,7 @@ typedef struct
     // UTRX_APP_HkTlm_t HkTlm;
 
     UTRX_Tlm_t Data;
-    RPT_Report_t Report;
+    UTRX_ReportTlm_t RptPkt;
 
     /*
     ** Run Status variable used in the main processing loop

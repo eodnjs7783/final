@@ -193,6 +193,12 @@ typedef struct {
     } payload;
 } UTRX_Tlm_t;
 
+
+typedef struct {
+    CFE_MSG_TelemetryHeader_t TelemetryHeader;
+    RPT_Report_t Report;
+} UTRX_ReportTlm_t;
+
 /* 헤더 + 활성 멤버 크기 계산 */
 #define UTRX_TLM_HK_SIZE  (offsetof(UTRX_Tlm_t, payload) + sizeof(UTRX_HK_t))
 #define UTRX_TLM_BCN_SIZE (offsetof(UTRX_Tlm_t, payload) + sizeof(UTRX_BCN_t))

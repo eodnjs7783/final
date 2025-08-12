@@ -77,6 +77,7 @@ typedef struct
 } UTRX_BCN_t;
 
 typedef struct RPT_Report {
+
     uint16_t MsgID;
     uint8_t CommandCode;
 
@@ -94,6 +95,7 @@ typedef struct RPT_Report {
     uint16_t ReturnDataSize;
     uint8_t ReturnValue[256]; /* `RPT_RET_VALUE_BUF_SIZE` == 60 */
 } RPT_Report_t;
+
 
 
 
