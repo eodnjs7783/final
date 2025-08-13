@@ -23,8 +23,8 @@ RPT_Table_t RPT_Subs[RPT_MAX_TBL_ENTRY] = {
         .Entry.IsCritical = RPT_CRITICAL},
 
     /* Entry 1 */
-    {.UsedState = RPT_DISABLED,
-        .Entry.MessageID = CFE_SB_MSGID_RESERVED,
+    {.UsedState = RPT_ENABLED,
+        .Entry.MessageID = CFE_SB_MSGID_WRAP_VALUE(0x0860),
         .Entry.IsCritical = RPT_NOT_CRITICAL},
 
     /* Entry 2 */

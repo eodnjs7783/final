@@ -59,6 +59,9 @@
 #include "lc_msgids.h"
 #endif
 
+#include "utrx_app_msgids.h"
+
+
 TO_LAB_Subs_t TO_LAB_Subs = {.Subs = {/* CFS App Subscriptions */
                                       {CFE_SB_MSGID_WRAP_VALUE(TO_LAB_HK_TLM_MID), {0, 0}, 4},
                                       {CFE_SB_MSGID_WRAP_VALUE(TO_LAB_DATA_TYPES_MID), {0, 0}, 4},
@@ -79,6 +82,10 @@ TO_LAB_Subs_t TO_LAB_Subs = {.Subs = {/* CFS App Subscriptions */
                                       {CFE_SB_MSGID_WRAP_VALUE(CFE_SRL_HK_TLM_MID), {0, 0}, 4},
                                       {CFE_SB_MSGID_WRAP_VALUE(0x0862), {0, 0}, 4}, // RPT_Report
                                       {CFE_SB_MSGID_WRAP_VALUE(0x0863), {0, 0}, 4}, // RPT_Critical
+                                      {CFE_SB_MSGID_WRAP_VALUE(UTRX_APP_HK_TLM_MID), {0, 0}, 4},
+                                      {CFE_SB_MSGID_WRAP_VALUE(UTRX_APP_BCN_TLM_MID), {0, 0}, 4},
+                                      
+
 
 #ifdef HAVE_CI_LAB
                                       {CFE_SB_MSGID_WRAP_VALUE(CI_LAB_HK_TLM_MID), {0, 0}, 4},
