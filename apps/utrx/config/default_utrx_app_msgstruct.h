@@ -40,6 +40,7 @@
 #include "cfe_msg_hdr.h"
 #include <stddef.h> /*offsetof*/
 #include <string.h> /*memset*/
+#include "rpt_interface_cfg.h"
 
 /*************************************************************************/
 

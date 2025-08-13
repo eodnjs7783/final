@@ -55,26 +55,26 @@ CFE_Status_t UTRX_APP_SendHkCmd(const CFE_SB_Buffer_t *SBBufPtr)
     // UTRX_APP_Data.HkTlm.Payload.CommandErrorCounter = UTRX_APP_Data.ErrCounter;
     // UTRX_APP_Data.HkTlm.Payload.CommandCounter      = UTRX_APP_Data.CmdCounter;
 
-    CFE_MSG_FcnCode_t CommandCode = 0;
+    // CFE_MSG_FcnCode_t CommandCode = 0;
 
-    if (CFE_MSG_GetFcnCode(&SBBufPtr->Msg, &CommandCode) != CFE_SUCCESS)
-    {
-        CFE_EVS_SendEvent(UTRX_APP_GETFCN_ERR_EID, CFE_EVS_EventType_ERROR,
-                          "UTRX: Failed to get function code from message");
-        return CFE_STATUS_WRONG_MSG_LENGTH;
-    }
+    // if (CFE_MSG_GetFcnCode(&SBBufPtr->Msg, &CommandCode) != CFE_SUCCESS)
+    // {
+    //     CFE_EVS_SendEvent(UTRX_APP_GETFCN_ERR_EID, CFE_EVS_EventType_ERROR,
+    //                       "UTRX: Failed to get function code from message");
+    //     return CFE_STATUS_WRONG_MSG_LENGTH;
+    // }
 
 
-    if (CommandCode == UTRX_SEND_HK_CC)
-    {
+    // if (CommandCode == UTRX_SEND_HK_CC)
+    // {
     UTRX_ReportHousekeeping();
-   }   
-   else
-   {
-    CFE_EVS_SendEvent(UTRX_APP_CC_ERR_EID, CFE_EVS_EventType_ERROR,
-                      "UTRX App: Invalid command code %d", CommandCode);
-    return CFE_STATUS_BAD_COMMAND_CODE;
-  }
+//    }   
+//    else
+//    {
+//     CFE_EVS_SendEvent(UTRX_APP_CC_ERR_EID, CFE_EVS_EventType_ERROR,
+//                       "UTRX App: Invalid command code %d", CommandCode);
+//     return CFE_STATUS_BAD_COMMAND_CODE;
+//   }
     
 
     // ** Send housekeeping telemetry packet...

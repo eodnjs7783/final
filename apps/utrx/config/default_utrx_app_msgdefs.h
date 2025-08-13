@@ -76,25 +76,25 @@ typedef struct
     
 } UTRX_BCN_t;
 
-typedef struct RPT_Report {
+// typedef struct RPT_Report {
 
-    uint16_t MsgID;
-    uint8_t CommandCode;
+//     uint16_t MsgID;
+//     uint8_t CommandCode;
 
-    /**
-     * `enum RPT_ReturnType_t`
-     */
-    uint8_t ReturnType;
-    int32_t ReturnCode;
+//     /**
+//      * `enum RPT_ReturnType_t`
+//      */
+//     uint8_t ReturnType;
+//     int32_t ReturnCode;
 
-    /**
-     * This member can be used to 2 types
-     * 1. Get CMD -> earned value
-     * 2. HW's Error packet -> HW error value
-     */
-    uint16_t ReturnDataSize;
-    uint8_t ReturnValue[256]; /* `RPT_RET_VALUE_BUF_SIZE` == 60 */
-} RPT_Report_t;
+//     /**
+//      * This member can be used to 2 types
+//      * 1. Get CMD -> earned value
+//      * 2. HW's Error packet -> HW error value
+//      */
+//     uint16_t ReturnDataSize;
+//     uint8_t ReturnValue[256]; /* `RPT_RET_VALUE_BUF_SIZE` == 60 */
+// } RPT_Report_t;
 
 
 

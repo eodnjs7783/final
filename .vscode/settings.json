@@ -140,7 +140,8 @@
         "rpt_internal_cfg.h": "c",
         "cfe_time.h": "c",
         "cfe_es_resetdata_typedef.h": "c",
-        "format": "c"
+        "format": "c",
+        "rpt_interface_cfg.h": "c"
     },
     "cmake.sourceDirectory": "/home/hj/Documents/FSW/tools/elf2cfetbl"
 }
